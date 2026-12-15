@@ -44,9 +44,10 @@ def _is_prime(n):
     r = (d & -d).bit_length() - 1
     d >>= r
     for a in _BASES:
-        a %= n
-        if a == 0:
-            continue
+        if a >= n:
+            a %= n
+            if a == 0:
+                continue
         x = pow(a, d, n)
         if x == 1 or x == n - 1:
             continue
